@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zakivo PC</title>
+<meta name="description" content="Zakivo PC runs large AI models on your computer for the Zakivo app on your phone.">
+<style>
+:root{--bg:#f6f8f6;--panel:#ffffff;--text:#121a16;--mute:#5a675f;--line:#e2e8e3;--accent:#0f7a4a;--accent2:#12935a;--on:#fff;--ring:rgba(15,122,74,.14)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1210;--panel:#141b17;--text:#e9efeb;--mute:#93a299;--line:#243029;--accent:#4fd39a;--accent2:#43c78d;--on:#04150c;--ring:rgba(79,211,154,.16)}}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:17px/1.7 "Segoe UI",system-ui,"Noto Sans Arabic",sans-serif;min-height:100vh}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:auto;padding:0 22px 72px}
+/* top bar with centered brand + corner language button */
+.topbar{position:relative;display:flex;flex-direction:column;align-items:center;padding:40px 0 14px}
+.lang{position:absolute;top:34px;inset-inline-end:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:inherit;font-size:14px;font-weight:650;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.lang:hover{border-color:var(--accent)}
+.logo{width:76px;height:76px;border-radius:22px;background:linear-gradient(160deg,#0e4a31,#061d14);padding:15px;color:#7bf0b8;box-shadow:0 10px 30px var(--ring)}
+.logo svg{display:block;width:100%;height:100%}
+.brand{margin-top:16px;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+.brand span{color:var(--accent)}
+.kicker{margin-top:2px;color:var(--mute);font-size:.92rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+/* hero */
+.hero{text-align:center;padding:30px 0 8px}
+h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--mute);font-size:1.08rem;margin:18px auto 0;max-width:34em}
+.cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--on);text-decoration:none;font-weight:700;font-size:1.05rem;padding:16px 34px;border-radius:16px;margin-top:28px;box-shadow:0 12px 26px var(--ring)}
+.cta:active{transform:translateY(1px)}
+.req{display:block;color:var(--mute);font-size:.86rem;margin-top:12px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.badge{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.84rem;font-weight:600;color:var(--mute)}
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 24px 26px;margin-top:22px}
+.card h2{font-size:1.15rem;margin-bottom:14px}
+ol{padding-inline-start:22px;margin:0}
+ol li{padding:5px 0}
+.card p{color:var(--mute)}
+bdi{font-weight:600;color:var(--text)}
+.sha{margin-top:22px;color:var(--mute);font-size:.8rem;text-align:center;overflow-wrap:anywhere}
+.sha span{direction:ltr;unicode-bidi:isolate}
+footer{margin-top:40px;text-align:center;color:var(--mute);font-size:.9rem}
+footer a{font-weight:600;text-decoration:none}
+footer .dot{opacity:.5;margin:0 8px}
+/* language panes */
+.pane[hidden]{display:none}
+.pane{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <button class="lang" id="langBtn" type="button" onclick="setLang(document.documentElement.lang==='en'?'ar':'en')">العربية</button>
+    <div class="logo"><svg viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M15 38.1L6.5 41L8.4 31.5A18 18 0 1 1 15 38.1zM16 14.5V18.9H25.4L16 26.6V30.5H32V26.1H22.6L32 18.4V14.5z"/></svg></div>
+    <div class="brand" dir="ltr">Zakivo<span>.</span></div>
+    <div class="kicker">Zakivo PC</div>
+  </div>
+
+  <!-- English (default) -->
+  <section class="pane" id="en">
+    <div class="hero">
+      <h1>The power of your computer, from your phone</h1>
+      <p class="lead">Zakivo PC runs large AI models on your computer while you talk to them from the Zakivo app on your phone. Everything stays inside your own network.</p>
+      <a class="cta" href="https://github.com/zakivo/zakivo/releases/latest/download/Zakivo-PC.exe">Download for Windows</a>
+      <span class="req">Windows 10 or 11 · 64-bit</span>
+      <div class="badges"><span class="badge">Encrypted link</span><span class="badge">Stays on your network</span><span class="badge">No developer server</span></div>
+    </div>
+    <div class="card">
+      <h2>How to start</h2>
+      <ol>
+        <li>Run <bdi>Zakivo-PC.exe</bdi>. The program is new and has no paid certificate, so Windows may show a warning — choose <b>More info</b>, then <b>Run anyway</b>, if you downloaded it from this page.</li>
+        <li>In the firewall window, allow <b>private networks</b>.</li>
+        <li>In the app on your phone open <b>Computer</b>, and scan the code shown on the screen.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>What suits your computer</h2>
+      <p>16 GB of memory is enough to start. A graphics card with 8 GB or more makes replies much faster. Each model needs between 3 and 23 GB of space.</p>
+    </div>
+  </section>
+
+  <!-- Arabic (on toggle) -->
+  <section class="pane" id="ar" hidden>
+    <div class="hero">
+      <h1>قوة كمبيوترك، من هاتفك</h1>
+      <p class="lead">يشغّل Zakivo PC نماذج الذكاء الاصطناعي الكبيرة على كمبيوترك، وأنت تتحدّث معها من تطبيق Zakivo على هاتفك. كل شيء يبقى داخل شبكتك أنت.</p>
+      <a class="cta" href="https://github.com/zakivo/zakivo/releases/latest/download/Zakivo-PC.exe">تحميل لويندوز</a>
+      <span class="req">ويندوز 10 أو 11 · نسخة 64-bit</span>
+      <div class="badges"><span class="badge">اتصال مشفّر</span><span class="badge">يبقى داخل شبكتك</span><span class="badge">بلا خادم للمطوّر</span></div>
+    </div>
+    <div class="card">
+      <h2>التشغيل</h2>
+      <ol>
+        <li>شغّل <bdi>Zakivo-PC.exe</bdi>. البرنامج جديد وبلا شهادة مدفوعة، فقد يظهر تحذير من ويندوز — اختر <b>«معلومات إضافية»</b> ثم <b>«تشغيل على أي حال»</b> إن كنت حمّلته من هذه الصفحة.</li>
+        <li>في نافذة جدار الحماية، اسمح بـ<b>الشبكات الخاصة</b>.</li>
+        <li>في التطبيق على هاتفك افتح <b>«الكمبيوتر»</b>، وامسح الرمز الظاهر على الشاشة.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>ما يناسب كمبيوترك</h2>
+      <p>ذاكرة 16 GB تكفي للبداية. كرت شاشة بذاكرة 8 GB أو أكثر يجعل الردود أسرع بكثير. يحتاج كل نموذج مساحة بين 3 و23 GB.</p>
+    </div>
+  </section>
+
+  <div class="sha">SHA-256: <span>a4e6da9e55f6dab9a0cb837ad594ec17afba3b0475efec7b46eccb351afb7529</span></div>
+  <footer>
+    <a href="privacy.html" id="privacyLink">Privacy Policy</a>
+    <br><span style="opacity:.6;font-size:.82rem">© Zakivo</span>
+  </footer>
+</div>
+
+<script>
+function setLang(l){
+  var en=l==='en';
+  document.documentElement.lang=l;
+  document.documentElement.dir=en?'ltr':'rtl';
+  document.getElementById('en').hidden=!en;
+  document.getElementById('ar').hidden=en;
+  document.getElementById('langBtn').textContent=en?'العربية':'English';
+  document.getElementById('privacyLink').textContent=en?'Privacy Policy':'سياسة الخصوصية';
+  try{document.title=en?'Zakivo PC':'Zakivo PC — ذكيفو';}catch(e){}
+}
+// default stays English; switch only if the visitor taps the button
+</script>
+</body></html>
